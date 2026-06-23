@@ -1,0 +1,396 @@
+#robot-companion {
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    width: 100px;
+    z-index: 999999999;
+    cursor: grab;
+    user-select: none;
+    animation: robot-float 2.5s ease-in-out infinite;
+}
+
+@keyframes robot-float {
+    0% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+#robot-companion:active {
+    cursor: grabbing;
+}
+
+#robot-speech {
+    position: fixed;
+    width: 240px;
+
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    padding: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: black;
+
+    z-index: 1000000;
+
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#chat-history {
+    height: 140px;
+    overflow-y: auto;
+
+    border: 1px solid #eee;
+    border-radius: 6px;
+    padding: 6px;
+
+    background: #fafafa;
+}
+
+#chat-input {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 6px;
+    font-size: 13px;
+
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+#chat-input:focus {
+    border-color: #aaa;
+}
+
+#chat-close {
+    align-self: flex-end;
+
+    background: transparent;
+    border: none;
+
+    color: black;
+
+    font-size: 16px;
+    cursor: pointer;
+
+    padding: 0;
+    margin-bottom: 4px;
+}
+
+#chat-close:hover {
+    color: red;
+}
+
+.message {
+    display: inline-block;
+    width: fit-content;
+    max-width: 75%;
+    padding: 8px 10px;
+    border-radius: 12px;
+    margin: 6px 0;
+    word-wrap: break-word;
+    white-space: pre-wrap;
+}
+
+.user-message {
+    background: #dbeafe;
+    margin-left: auto;
+    text-align: right;
+}
+
+.bot-message {
+    background: #f1f5f9;
+    margin-right: auto;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    margin-right: auto;
+}
+
+#thinking-bubble {
+    font-weight: bold;
+    text-shadow:
+        0 0 5px #60a5fa,
+        0 0 10px #60a5fa,
+        0 0 15px #60a5fa;
+    line-height: 1.2;
+}
+
+#robot-thought {
+    position: fixed;
+
+    background: white;
+    color: black;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    padding: 6px 10px;
+
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    z-index: 1000001;
+
+    pointer-events: none;
+
+    animation: thoughtFade 2s ease;
+}
+
+@keyframes thoughtFade {
+
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    15% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+}
+
+.robot-thought {
+    position: fixed;
+
+    background: white;
+    color: black;
+
+    border: 1px solid #ddd;
+    border-radius: 12px;
+
+    padding: 6px 10px;
+
+    font-size: 13px;
+    font-family: Arial, sans-serif;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+    pointer-events: none;
+
+    z-index: 1000001;
+
+    transition: opacity 0.5s ease;
+}
+
+#settings-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+
+    transition: transform 0.4s ease;
+    margin-right: 4px;
+}
+
+#settings-btn.active {
+    transform: rotate(180deg);
+}
+
+#settings-menu {
+    position: absolute;
+    top: 35px;
+    right: 10px;
+
+    width: 180px;
+
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+
+    padding: 10px;
+
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+
+    z-index: 9999999;
+}
+
+#settings-menu.show {
+    display: flex;
+    animation: menuFade 0.2s ease-out;
+}
+
+@keyframes menuFade {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chat-item {
+    padding: 8px;
+    margin-bottom: 6px;
+    background: #222;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.chat-item:hover {
+    background: #333;
+}
+
+.chat-item.active {
+    background: #444;
+}
+
+#chat-sidebar {
+    position: fixed;
+    left: 10px;
+    top: 120px;
+
+    width: 50px;
+    height: auto;
+
+    background: rgba(20,20,20,0.85);
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    transition: width 0.25s ease;
+
+    z-index: 1000;
+}
+
+#chat-sidebar:hover {
+    width: 220px;
+}
+
+#sidebar-toggle {
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 24px;
+    color: white;
+
+    cursor: pointer;
+}
+
+#sidebar-content {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    padding: 8px;
+}
+
+#chat-sidebar:hover #sidebar-content {
+    opacity: 1;
+}
+
+.jet-particle {
+    position: fixed;
+
+    width: var(--size, 4px);
+    height: var(--size, 4px);
+
+    background: #8cfbff;
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 4px #8cfbff,
+        0 0 8px #8cfbff,
+        0 0 12px #8cfbff;
+
+    pointer-events: none;
+
+    animation:
+        jetFlame var(--duration, 0.9s)
+        ease-out forwards;
+}
+
+@keyframes jetFlame {
+
+    0% {
+        opacity: 1;
+        transform:
+            translate(0, 0)
+            scale(1);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate(
+                var(--moveX),
+                36px
+            )
+            scale(0);
+    }
+}
+
+#orb {
+    position: fixed;
+    width: 140px;
+    height: auto;
+
+    pointer-events: none;
+    z-index: 1000000001;
+
+    transform-style: preserve-3d;
+    will-change: transform;
+
+    filter:
+        drop-shadow(0 0 8px #55f7ff)
+        drop-shadow(0 0 16px #55f7ff)
+        drop-shadow(0 0 24px #55f7ff);
+}
+
+@keyframes orbFlip {
+    0% {
+        transform: rotate(-8deg) scale(1);
+    }
+
+    25% {
+        transform: rotate(8deg) scale(1.05);
+    }
+
+    50% {
+        transform: rotate(-8deg) scale(1);
+    }
+
+    75% {
+        transform: rotate(8deg) scale(0.95);
+    }
+
+    100% {
+        transform: rotate(-8deg) scale(1);
+    }
+}
